@@ -1,0 +1,149 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample ratings.csv (columns as read by the script), sorted by user_id */
+4          filename rcsv "ratings.csv";
+NOTE: Fileref RCSV assigned to ratings.csv.
+5          data _null_;
+6          	file rcsv;
+7          	put "VAR1,user_id,movie,rating";
+8          	array m{6} $20 _temporary_ ("toy+story_1995" "toy+story_2_1999" "heat_1995" "casino_1995" "fargo_1996" "jumanji_1995");
+9          	n=0;
+10         	do u=1 to 8;
+11         		k=mod(u,4)+2;
+12         		do j=1 to k;
+13         			n+1;
+14         			r=mod(u*j+j,5)+1;
+15         			line=catx(",",n,u,quote(strip(m{mod(u+j,6)+1})),r);
+16         			put line;
+17         		end;
+18         	end;
+19         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref rcsv (/tmp/work/r_2cc9b76c2e7e480280668cdf33cacfd0/ratings.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+20
+21         %let outpath=.;
+22
+23         proc import datafile="&outpath/ratings.csv"
+24         	dbms=csv out=ratings;
+25         run;
+NOTE: PROC IMPORT datafile=./ratings.csv out=WORK.RATINGS
+
+28 rows created in WORK.RATINGS from ./ratings.csv.
+NOTE: WORK.RATINGS data set was successfully created.
+26
+27         proc contents data=ratings;
+28         run;
+NOTE: PROC CONTENTS data=WORK.RATINGS
+
+29
+30         proc print data=ratings(obs=10);
+31         	var user_id movie rating;
+32         	format user_id COMMA15.;
+33         run;
+NOTE: PROC PRINT data=WORK.RATINGS
+
+NOTE: PROC PRINT completed: 10 observations printed, 3 variables
+
+NOTE: There were 10 observations read from the data set WORK.RATINGS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+34
+35         data ratingmovie;
+36         	set ratings;
+37         	drop VAR1;
+38         	if rating=5 then comment="excellent";
+39         	else if rating=4 then comment="good";
+40         	else if rating=3 then comment="medium";
+41         	else if rating=2 then comment="not good";
+42         	else if rating=1 then comment="bad";
+43         run;
+NOTE: DATA WORK.RATINGMOVIE
+
+
+NOTE: There were 28 observations read from the data set WORK.RATINGS.
+NOTE: The data set WORK.RATINGMOVIE has 28 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44
+45         proc print data=ratingmovie(obs=10);
+46         run;
+NOTE: PROC PRINT data=WORK.RATINGMOVIE
+
+NOTE: PROC PRINT completed: 10 observations printed, 4 variables
+
+NOTE: There were 10 observations read from the data set WORK.RATINGMOVIE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47
+48         %let name=toy+story;
+49         proc print data=ratingmovie(obs=10) label;
+50         	where movie like "&name%";
+51         	var user_id movie rating comment;
+52         	label movie="&name series";
+53         run;
+NOTE: PROC PRINT data=WORK.RATINGMOVIE
+
+NOTE: PROC PRINT completed: 8 observations printed, 4 variables
+
+NOTE: There were 8 observations read from the data set WORK.RATINGMOVIE.
+      WHERE movie like 'toy+story%';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54
+55
+56         data userinfor;
+57         	set ratings;
+58         	keep user_id num_movies total_rating avg_rating ;
+59         	by user_id;
+60         	retain num_movies total_rating;
+61         	if First.user_id then num_movies=0;
+62         	num_movies+1;
+63         	if First.user_id then total_rating=0;
+64         	 total_rating+rating;
+65         	if Last.user_id;
+66
+67         	avg_rating=total_rating/num_movies;
+68         	drop total_rating;
+69
+70         run;
+NOTE: DATA WORK.USERINFOR
+
+
+NOTE: There were 28 observations read from the data set WORK.RATINGS.
+NOTE: The data set WORK.USERINFOR has 8 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+71         proc sort data=userinfor out=userinfor_sort;
+72         	by descending num_movies;
+73         run;
+NOTE: PROC SORT data=WORK.USERINFOR
+
+NOTE: There were 8 observations read from the data set WORK.USERINFOR.
+NOTE: The data set WORK.USERINFOR_SORT has 8 observations and 3 variables.
+NOTE: PROC SORT statement used.
+74
+75         proc print data=userinfor_sort(obs=10);
+76         run;
+NOTE: PROC PRINT data=WORK.USERINFOR_SORT
+
+NOTE: PROC PRINT completed: 8 observations printed, 3 variables
+
+NOTE: There were 8 observations read from the data set WORK.USERINFOR_SORT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77         proc means data=userinfor_sort;
+78         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
