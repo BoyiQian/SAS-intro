@@ -1,0 +1,104 @@
+                                                   The Jenner System             04:57 Wednesday, December 2, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.RATINGS           Observations          28
+                          Member Type          DATA                   Variables             4
+                          Engine               PARQUET                Indexes               0
+                          Created              12/02/2026 04:57:16    Deleted Observations  0
+                          Last Modified        12/02/2026 04:57:16    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_2cc9b76c2e7e480280668cdf33cacfd0/work/a3670d0c-d3d5-4e31-b5b4-3a7885a034b0/ratings.parquet
+Release Created    1.5.132
+Host Created       LINUX
+Inode Number       10643322
+Access Permission  rw-r--r--
+File Size (bytes)  3102
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                                   #    Variable    Type    Len    Format    Informat
+
+                                   3    movie       Char     16    $16.      $16.
+                                   4    rating      Num       8              BEST32.
+                                   2    user_id     Num       8              BEST32.
+                                   1    VAR1        Num       8              BEST32.
+
+                                                   The Jenner System             04:57 Wednesday, December 2, 2026     2
+
+                                  Obs            user_id    movie               rating
+
+                                    1                  1    heat_1995              3
+                                    2                  1    casino_1995            5
+                                    3                  1    fargo_1996             2
+                                    4                  2    casino_1995            4
+                                    5                  2    fargo_1996             2
+                                    6                  2    jumanji_1995           5
+                                    7                  2    toy+story_1995         3
+                                    8                  3    fargo_1996             5
+                                    9                  3    jumanji_1995           4
+                                   10                  3    toy+story_1995         3
+
+                                                   The Jenner System             04:57 Wednesday, December 2, 2026     3
+
+                                       user_
+                                Obs      id     movie               rating    comment
+
+                                  1      1      heat_1995              3      medium
+                                  2      1      casino_1995            5      excellent
+                                  3      1      fargo_1996             2      not good
+                                  4      2      casino_1995            4      good
+                                  5      2      fargo_1996             2      not good
+                                  6      2      jumanji_1995           5      excellent
+                                  7      2      toy+story_1995         3      medium
+                                  8      3      fargo_1996             5      excellent
+                                  9      3      jumanji_1995           4      good
+                                 10      3      toy+story_1995         3      medium
+
+                                                   The Jenner System             04:57 Wednesday, December 2, 2026     4
+
+                                        user_
+                                 Obs      id     toy+story series    rating    comment
+
+                                   7      2      toy+story_1995         3      medium
+                                  10      3      toy+story_1995         3      medium
+                                  11      3      toy+story_2_1999       2      not good
+                                  14      4      toy+story_1995         1      bad
+                                  15      5      toy+story_1995         2      not good
+                                  16      5      toy+story_2_1999       3      medium
+                                  18      6      toy+story_2_1999       3      medium
+                                  26      7      toy+story_1995         1      bad
+
+                                                   The Jenner System             04:57 Wednesday, December 2, 2026     5
+
+                                                  user_     num_       avg_
+                                           Obs      id     movies     rating
+
+                                            1       3         5      3.00000
+                                            2       7         5      3.00000
+                                            3       2         4      3.50000
+                                            4       6         4      3.50000
+                                            5       1         3      3.33333
+                                            6       5         3      3.00000
+                                            7       4         2      1.00000
+                                            8       8         2      4.50000
+
+                                                   The Jenner System             04:57 Wednesday, December 2, 2026     6
+
+                                                  The MEANS Procedure
+
+                    Variable      N            Mean         Std Dev         Minimum         Maximum
+                    -------------------------------------------------------------------------------
+                    user_id       8       4.5000000       2.4494897       1.0000000       8.0000000
+                    num_movies    8       3.5000000       1.1952286       2.0000000       5.0000000
+                    avg_rating    8       3.1041667       0.9837469       1.0000000       4.5000000
+                    -------------------------------------------------------------------------------
+
